@@ -1,5 +1,4 @@
-import { t as __vitePreload } from "./preload-helper-C3hc0XE7.js";
-//#region node_modules/@originjs/vite-plugin-federation/dist/satisfy.mjs
+// node_modules/@originjs/vite-plugin-federation/dist/satisfy.mjs
 var buildIdentifier = "[0-9A-Za-z-]+";
 var build = `(?:\\+(${buildIdentifier}(?:\\.${buildIdentifier})*))`;
 var numericIdentifier = "0|[1-9]\\d*";
@@ -73,14 +72,19 @@ function parseCarets(range) {
 		return rangeVersion.replace(parseRegex(caret), (_, major, minor, patch, preRelease2) => {
 			if (isXVersion(major)) return "";
 			else if (isXVersion(minor)) return `>=${major}.0.0 <${+major + 1}.0.0-0`;
-			else if (isXVersion(patch)) if (major === "0") return `>=${major}.${minor}.0 <${major}.${+minor + 1}.0-0`;
-			else return `>=${major}.${minor}.0 <${+major + 1}.0.0-0`;
-			else if (preRelease2) if (major === "0") if (minor === "0") return `>=${major}.${minor}.${patch}-${preRelease2} <${major}.${minor}.${+patch + 1}-0`;
-			else return `>=${major}.${minor}.${patch}-${preRelease2} <${major}.${+minor + 1}.0-0`;
-			else return `>=${major}.${minor}.${patch}-${preRelease2} <${+major + 1}.0.0-0`;
-			else {
-				if (major === "0") if (minor === "0") return `>=${major}.${minor}.${patch} <${major}.${minor}.${+patch + 1}-0`;
-				else return `>=${major}.${minor}.${patch} <${major}.${+minor + 1}.0-0`;
+			else if (isXVersion(patch)) {
+				if (major === "0") return `>=${major}.${minor}.0 <${major}.${+minor + 1}.0-0`;
+				else return `>=${major}.${minor}.0 <${+major + 1}.0.0-0`;
+			} else if (preRelease2) {
+				if (major === "0") {
+					if (minor === "0") return `>=${major}.${minor}.${patch}-${preRelease2} <${major}.${minor}.${+patch + 1}-0`;
+					else return `>=${major}.${minor}.${patch}-${preRelease2} <${major}.${+minor + 1}.0-0`;
+				} else return `>=${major}.${minor}.${patch}-${preRelease2} <${+major + 1}.0.0-0`;
+			} else {
+				if (major === "0") {
+					if (minor === "0") return `>=${major}.${minor}.${patch} <${major}.${minor}.${+patch + 1}-0`;
+					else return `>=${major}.${minor}.${patch} <${major}.${+minor + 1}.0-0`;
+				}
 				return `>=${major}.${minor}.${patch} <${+major + 1}.0.0-0`;
 			}
 		});
@@ -105,9 +109,10 @@ function parseXRanges(range) {
 			const isXPatch = isXMinor || isXVersion(patch);
 			if (gtlt2 === "=" && isXPatch) gtlt2 = "";
 			preRelease2 = "";
-			if (isXMajor) if (gtlt2 === ">" || gtlt2 === "<") return "<0.0.0-0";
-			else return "*";
-			else if (gtlt2 && isXPatch) {
+			if (isXMajor) {
+				if (gtlt2 === ">" || gtlt2 === "<") return "<0.0.0-0";
+				else return "*";
+			} else if (gtlt2 && isXPatch) {
 				if (isXMinor) minor = 0;
 				patch = 0;
 				if (gtlt2 === ">") {
@@ -216,16 +221,15 @@ function satisfy(version, range) {
 	}
 	return true;
 }
-//#endregion
-//#region \0virtual:__federation_fn_import
+// \0virtual:__federation_fn_import
 var currentImports = {};
 var moduleMap = {
 	"react": {
-		get: () => () => __federation_import(new URL("__federation_shared_react-D0Y3Y_DP.js", import.meta.url).href),
+		get: () => () => __federation_import("/dash-zhv/assets/__federation_shared_react-CjhY1TQc.js"),
 		import: true
 	},
 	"react-dom": {
-		get: () => () => __federation_import(new URL("__federation_shared_react-dom-BNKTKK1W.js", import.meta.url).href),
+		get: () => () => __federation_import("/dash-zhv/assets/__federation_shared_react-dom--Qh_gtmJ.js"),
 		import: true
 	}
 };
@@ -234,7 +238,7 @@ async function importShared(name, shareScope = "default") {
 	return moduleCache[name] ? new Promise((r) => r(moduleCache[name])) : await getSharedFromRuntime(name, shareScope) || getSharedFromLocal(name);
 }
 async function __federation_import(name) {
-	currentImports[name] ??= __vitePreload(() => import(name), []);
+	currentImports[name] ??= import(name);
 	return currentImports[name];
 }
 async function getSharedFromRuntime(name, shareScope) {
@@ -266,5 +270,4 @@ function flattenModule(module, name) {
 	moduleCache[name] = module;
 	return module;
 }
-//#endregion
 export { getSharedFromRuntime as n, importShared as r, getSharedFromLocal as t };

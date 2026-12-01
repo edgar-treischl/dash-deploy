@@ -1,7 +1,6 @@
-import { t as __vitePreload } from "./preload-helper-C3hc0XE7.js";
-//#region \0virtual:__remoteEntryHelper__remoteEntry.js
+// \0virtual:__remoteEntryHelper__remoteEntry.js
 var currentImports = {};
-var exportSet = new Set([
+var exportSet = /* @__PURE__ */ new Set([
 	"Module",
 	"__esModule",
 	"default",
@@ -9,7 +8,7 @@ var exportSet = new Set([
 ]);
 var moduleMap = { "./ZhvApp": () => {
 	dynamicLoadingCss(["style-B1d-ERUM.css"], false, "./ZhvApp");
-	return __federation_import("/dash-zhv/assets/__federation_expose_ZhvApp-vsmrWHGJ.js").then((module) => Object.keys(module).every((item) => exportSet.has(item)) ? () => module.default : () => module);
+	return __federation_import("/dash-zhv/assets/__federation_expose_ZhvApp-0D8Gt5is.js").then((module) => Object.keys(module).every((item) => exportSet.has(item)) ? () => module.default : () => module);
 } };
 var seen = {};
 var dynamicLoadingCss = (cssFilePaths, dontAppendStylesToHead, exposeItemName) => {
@@ -52,7 +51,7 @@ var dynamicLoadingCss = (cssFilePaths, dontAppendStylesToHead, exposeItemName) =
 	});
 };
 async function __federation_import(name) {
-	currentImports[name] ??= __vitePreload(() => import(name), []);
+	currentImports[name] ??= import(name);
 	return currentImports[name];
 }
 var get = (module) => {
@@ -70,5 +69,4 @@ var init = (shareScope) => {
 		}
 	});
 };
-//#endregion
 export { dynamicLoadingCss, get, init };
