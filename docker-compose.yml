@@ -2,17 +2,15 @@ name: confederation-prod
 
 services:
   nginx:
-    image: ghcr.io/edgar-treischl/dash-deploy:latest
-    pull_policy: always
+    image: ${NGINX_IMAGE:-ghcr.io/edgar-treischl/dash-deploy:latest}
+    pull_policy: ${NGINX_PULL_POLICY:-always}
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - ./certs/live/dash.edgar-treischl.de:/etc/nginx/certs:ro
+      - ./certs:/etc/letsencrypt:ro
+      - ./certbot-webroot:/var/www/certbot:ro
     restart: unless-stopped
-    depends_on:
-      certbot:
-        condition: service_completed_successfully
 
   certbot:
     image: certbot/certbot:latest

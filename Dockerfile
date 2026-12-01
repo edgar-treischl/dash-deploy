@@ -18,15 +18,15 @@ COPY deployments/zhv/current/ /srv/zhv/
 # Create self-signed certs for build-time validation only
 # Real certs are mounted at runtime from docker-compose volumes
 RUN apk add --no-cache openssl && \
-    mkdir -p /etc/nginx/certs && \
-    openssl req -x509 -newkey rsa:2048 -keyout /etc/nginx/certs/privkey.pem \
-    -out /etc/nginx/certs/fullchain.pem -days 365 -nodes \
+    mkdir -p /etc/letsencrypt/live/dash.edgar-treischl.de && \
+    openssl req -x509 -newkey rsa:2048 -keyout /etc/letsencrypt/live/dash.edgar-treischl.de/privkey.pem \
+    -out /etc/letsencrypt/live/dash.edgar-treischl.de/fullchain.pem -days 365 -nodes \
     -subj "/C=DE/ST=State/L=City/O=Org/CN=localhost" && \
     nginx -t
 
 EXPOSE 80 443
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost/ || exit 1
+  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1/healthz || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]

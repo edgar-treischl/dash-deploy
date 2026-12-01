@@ -2,6 +2,11 @@ server {
     listen 80;
     server_name dash.edgar-treischl.de;
 
+    location = /healthz {
+        access_log off;
+        return 200 "ok\n";
+    }
+
     # Allow certbot validation
     location /.well-known/acme-challenge/ {
         root /var/www/certbot;
@@ -19,8 +24,8 @@ server {
     server_name _;
 
     # SSL certificates
-    ssl_certificate /etc/nginx/certs/fullchain.pem;
-    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/dash.edgar-treischl.de/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/dash.edgar-treischl.de/privkey.pem;
 
     # Security headers
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

@@ -3,3 +3,7 @@
 
 # Nginx configuration is auto-generated from mfes.json
 nginx/nginx.conf
+
+.env
+certs/
+certbot-webroot/
