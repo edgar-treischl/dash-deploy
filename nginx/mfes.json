@@ -12,14 +12,14 @@
       "path": "/zhv",
       "displayName": "ZHV",
       "remoteEntry": "/dash-zhv/assets/remoteEntry.js",
-      "requiresLogin": true
+      "requiresLogin": false
     },
     {
       "name": "academy",
       "path": "/academy",
       "displayName": "Academy",
       "remoteEntry": "/dash-academy/assets/remoteEntry.js",
-      "requiresLogin": true
+      "requiresLogin": false
     }
   ]
 }
